@@ -1,0 +1,32 @@
+{
+  "author": "JackSengKing",
+  "name": "自选股助手 - 实时查看股票行情",
+  "description": "自选股助手，实时查看您关注的股票行情，助您快速掌握涨跌盈亏",
+  "version": null,
+  "manifest_version": 3,
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "19": "icons/icon19.png",
+      "38": "icons/icon38.png"
+    },
+    "default_title": "自选股助手",
+    "default_popup": "popup/popup.html"
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://*.eastmoney.com/*",
+    "https://searchapi.eastmoney.com/*"
+  ]
+}
