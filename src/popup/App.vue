@@ -334,7 +334,7 @@
         @click="isEdit = !isEdit"
       />
       <input class="btn" type="button" value="设置" @click="option" />
-      <input class="btn" type="button" value="日志" @click="changelog" />
+      <input class="btn" type="button" value="打新" @click="ipoList" />
     </div>
     <div class="input-row" v-if="showCost || showGains">
       <input
@@ -381,19 +381,15 @@
     </ind-detail>
     <ind-detail @close="closeCharts" :darkMode="darkMode" ref="stockDetailChart">
     </ind-detail>
-    <change-log
-      @close="closeChangelog"
-      :darkMode="darkMode"
-      ref="changelog"
-      :top="30"
-    ></change-log>
+    <ipo-list @close="closeCharts" :darkMode="darkMode" ref="ipoListRef">
+    </ipo-list>
   </div>
 </template>
 
 <script>
 const { version } = require("../../package.json");
 import indDetail from "../common/indDetail";
-import changeLog from "../common/changeLog";
+import ipoList from "../common/ipoList";
 import market from "../common/market";
 
 let timeout = null;
@@ -405,7 +401,7 @@ function debounce(fn, wait = 700) {
 export default {
   components: {
     indDetail,
-    changeLog,
+    ipoList,
     market,
   },
   data() {
@@ -461,7 +457,6 @@ export default {
       darkMode: false,
       normalFontSize: false,
       detailShadow: false,
-      changelogShadow: false,
       sltStock: {},
       localVersion: version,
       BadgeContent: 1,
@@ -519,9 +514,7 @@ export default {
       let className = "";
       if (this.normalFontSize) className += "normalFontSize ";
       if (this.darkMode) className += "darkMode ";
-      if (this.changelogShadow) {
-        className += "changelog-container";
-      } else if (this.detailShadow) {
+      if (this.detailShadow) {
         className += "detail-container";
       } else if (this.isEdit) {
         className += "more-width";
@@ -621,7 +614,6 @@ export default {
           this.checkInterval(true);
 
           let ver = res.version || "0.0.0";
-          if (ver != this.localVersion) this.changelog();
         }
       );
     },
@@ -689,13 +681,9 @@ export default {
       }
     },
     option() { chrome.tabs.create({ url: "/options/options.html" }); },
-    changelog() {
-      this.changelogShadow = true;
-      this.$refs.changelog.init();
-    },
-    closeChangelog() {
-      this.changelogShadow = false;
-      chrome.storage.sync.set({ version: this.localVersion });
+    ipoList() {
+      this.detailShadow = true;
+      this.$refs.ipoListRef.init();
     },
     sortList(type) {
       for (const key in this.sortType) {
@@ -957,7 +945,6 @@ export default {
 @keyframes changDeg { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } }
 .more-height { min-height: 450px; }
 .more-width { min-width: 785px; }
-.changelog-container { min-height: 575px; min-width: 550px; }
 .table-more-height { min-height: 160px; }
 .table-drag { cursor: move; }
 .container {
